@@ -1,20 +1,3 @@
-# Architecture/Compilers
-  #export ARCHFLAGS='-arch x86_64'
-  #test `which gcc-42` && export CC=`which gcc-42`
-
-# Homebrew libxslt build variables
-#  LIBXSLT_ROOT="/usr/local/opt/libxslt"
-#  test -d "$LIBXSLT_ROOT/lib" && export LDFLAGS="$LDFLAGS -L$LIBXSLT_ROOT/lib"
-#  test -d "$LIBXSLT_ROOT/include" && export LDFLAGS="$LDFLAGS -L$LIBXSLT_ROOT/include"
-
-# Homebrew libxml build variables
-#  LIBXML2_ROOT="/usr/local/opt/libxml2"
-#  test -d "$LIBXML2_ROOT/lib" && export LDFLAGS="$LDFLAGS -L$LIBXML2_ROOT/lib"
-#  test -d "$LIBXML2_ROOT/include" && export LDFLAGS="$LDFLAGS -L$LIBXML2_ROOT/include"
-
-# Homebrew
-  # this speeds up $(brew --prefix)
-  export HOMEBREW_PREFIX="/usr/local"
 
 # Editor
   export EDITOR=`which vim`
@@ -43,7 +26,7 @@
   export HISTSIZE=100000
   export HISTFILESIZE=100000
   # After each command, append to the history file and reread it
-  export PROMPT_COMMAND="${PROMPT_COMMAND:+$PROMPT_COMMAND; }history -a; history -c; history -r"
+  # export PROMPT_COMMAND="${PROMPT_COMMAND:+$PROMPT_COMMAND; }history -a; history -c; history -r"
 
 ### ANSI ESCAPE COLORS ###
   ResetColor_Off='\[\e[0m\]'       # Text Reset
@@ -119,7 +102,7 @@
   On_IWhite='\[\e[0;107m\]'   # White
 
 # PROMPT
-source /usr/local/etc/bash_completion.d/git-prompt.sh
+#source /usr/local/etc/bash_completion.d/git-prompt.sh
 
 RUBY=$'\xf0\x9f\x94\xbb'
 ARROW=$'\xe2\x9e\x9c'
@@ -133,7 +116,7 @@ __ruby_version() {
 
 export GIT_PS1_SHOWDIRTYSTATE=1
 export GIT_PS1_SHOWCOLORHINTS=1
-#export PS1="$Blue\u$ResetColor_Off:$BCyan\w$Green\$(__git_ps1) $IRed$RUBY \$(__ruby_version)$ResetColor_Off\n$Purple$ARROW  $ResetColor_Off"
+export PS1="$Blue\u$ResetColor_Off:$BCyan\w$Green\$(__git_ps1) $IRed$RUBY \$(__ruby_version)$ResetColor_Off\n$Purple$ARROW  $ResetColor_Off"
 export PS1_INSTRUMENTS="$Black$CLOCK \t $IRed$RUBY \$(__ruby_version)"
 export PROMPT_COMMAND=${PROMPT_COMMAND:+$PROMPT_COMMAND; }'__git_ps1 "\n$Blue\u$ResetColor_Off:$BCyan\w$Green" " $PS1_INSTRUMENTS$ResetColor_Off\n$Purple$ARROW  $ResetColor_Off" " $Green(%s$Green)"'
 
@@ -180,19 +163,26 @@ export PROMPT_COMMAND=${PROMPT_COMMAND:+$PROMPT_COMMAND; }'__git_ps1 "\n$Blue\u$
   }
   alias cdaoc="cd $HOME/projects/mikelikesbikes/advent-of-code-2021"
 
+# Homebrew
+  # this speeds up $(brew --prefix)
+  export HOMEBREW_PREFIX="/opt/homebrew";
+  export HOMEBREW_CELLAR="/opt/homebrew/Cellar";
+  export HOMEBREW_REPOSITORY="/opt/homebrew";
+  export PATH="/opt/homebrew/bin:/opt/homebrew/sbin${PATH+:$PATH}";
+  export MANPATH="/opt/homebrew/share/man${MANPATH+:$MANPATH}:";
+  export INFOPATH="/opt/homebrew/share/info:${INFOPATH:-}";
+  export LIBRARY_PATH="/opt/homebrew/lib"
+
 ## COMPLETIONS
   if [ -r "$(brew --prefix)/etc/profile.d/bash_completion.sh" ]; then
     . "$(brew --prefix)/etc/profile.d/bash_completion.sh"
   fi
 
-# This loads rbenv shims and completion
-if which rbenv > /dev/null; then eval "$(rbenv init -)"; fi
-
+# This loads asdf shims and completion
+if which asdf > /dev/null; then source "$(brew --prefix asdf)/libexec/asdf.sh"; fi
 
 export GOPATH="$HOME/go"
-export GOENV_ROOT="$HOME/.goenv"
-export PATH="$GOPATH/bin:$GOENV_ROOT/bin:$PATH"
-if which goenv > /dev/null; then eval "$(goenv init -)"; fi
+export PATH="$GOPATH/bin${PATH+:$PATH}"
 
 test -e "$HOME/.iterm2_shell_integration.bash" && source "$HOME/.iterm2_shell_integration.bash"
 
@@ -200,7 +190,7 @@ test -e "$HOME/.iterm2_shell_integration.bash" && source "$HOME/.iterm2_shell_in
 test -f "$HOME/.fzf.bash" && source "$HOME/.fzf.bash"
 
 # Path stuff
-export PATH="./bin:$HOME/bin:/Applications/MacVim.app/Contents/bin:$PATH"
+export PATH="./bin:$HOME/bin:/Applications/MacVim.app/Contents/bin${PATH+:$PATH}"
 
 # load other profiles
 test -r "$HOME/.bash_profile.local" && source "$HOME/.bash_profile.local"
