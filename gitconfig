@@ -65,7 +65,9 @@
 	enabled = true
 [push]
 	default = current
-[url "ssh://git@github.com/"]
-	insteadOf = https://github.com/
 [init]
 	defaultBranch = main
+[credential "https://git.heroku.com"]
+	helper = !heroku git:credentials
+[credential "https://git.staging.herokudev.com"]
+	helper = !heroku git:credentials

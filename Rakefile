@@ -1,12 +1,19 @@
 require 'rubygems'
 require 'rake'
 require 'fileutils'
+require 'shellwords'
 
 include FileUtils
 
 HOMEDIR = File.expand_path('~')
 DOTFILES_REPO_DIR = File.join(HOMEDIR, '.dotfiles')
-CONFIG_FILES = %w(ackrc autotest bash_profile bashrc colordiffrc gemrc gitconfig gitignore gitk htoprc irbrc rdebugrc rspec vim vimrc gvimrc asdfrc default-gems psqlrc tool-versions)
+CONFIG_FILES = %w(ackrc autotest bash_profile bashrc colordiffrc gemrc gitconfig gitignore gitk htoprc irbrc rdebugrc rspec vim vimrc gvimrc asdfrc default-gems psqlrc tool-versions zshenv zprofile zshrc)
+
+# Rake often runs with a minimal PATH (no login shell), so `brew` is missing (exit 127)
+# until shellenv is added to ~/.zprofile. Prefer well-known install locations.
+def brew_bin
+  %w(/opt/homebrew/bin/brew /usr/local/bin/brew).detect { |p| File.executable?(p) } || 'brew'
+end
 
 desc 'link the dotfiles repo to the home directory'
 task 'link:dotfiles-repo' do
@@ -22,15 +29,23 @@ desc 'link home directory dot files'
 task 'link:home-dir' do
   CONFIG_FILES.each do |config|
     config_filepath = File.join(HOMEDIR, ".#{config}")
-    if File.exist?(config_filepath)
+    desired_target  = File.join(".dotfiles", config)
+
+    # Already a symlink pointing where we want? Nothing to do.
+    if File.symlink?(config_filepath) && File.readlink(config_filepath) == desired_target
+      next
+    end
+
+    # Something is there (real file, directory, or a symlink to elsewhere)
+    # — confirm before we stomp it.
+    if File.symlink?(config_filepath) || File.exist?(config_filepath)
       puts "overwrite #{config_filepath}?"
       next unless STDIN.gets.chomp.downcase.chars.first == "y"
       rm_rf config_filepath
     end
 
-    ln_s File.join(".dotfiles", config), config_filepath    
+    ln_s desired_target, config_filepath
   end
-
 end
 
 desc 'link Cursor editor settings'
@@ -114,13 +129,13 @@ end
 desc 'install Homebrew packages from Brewfile'
 task 'setup:brew' => ['link:dotfiles-repo'] do
   brewfile = File.join(DOTFILES_REPO_DIR, 'Brewfile')
-  sh "brew bundle install --file=#{brewfile}"
+  sh "#{brew_bin} bundle install --file=#{Shellwords.escape(brewfile)}"
 end
 
 desc 'snapshot current Homebrew packages into Brewfile'
 task 'brew:dump' => ['link:dotfiles-repo'] do
   brewfile = File.join(DOTFILES_REPO_DIR, 'Brewfile')
-  sh "brew bundle dump --file=#{brewfile} --force"
+  sh "#{brew_bin} bundle dump --file=#{Shellwords.escape(brewfile)} --force"
   puts "Brewfile updated at #{brewfile}"
 end
 

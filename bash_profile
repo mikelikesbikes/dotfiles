@@ -194,3 +194,9 @@ export PATH="./bin:$HOME/bin:/Applications/MacVim.app/Contents/bin${PATH+:$PATH}
 
 # load other profiles
 test -r "$HOME/.bash_profile.local" && source "$HOME/.bash_profile.local"
+
+# >>> aisuite >>>
+export NODE_USE_SYSTEM_CA="1"
+export UV_NATIVE_TLS="true"
+export PATH="$PATH:/Users/mbusch/.aisuite/bin:/Users/mbusch/.aisuite/bin/aliases"
+# <<< aisuite <<<

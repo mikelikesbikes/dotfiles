@@ -1,9 +1,11 @@
 {
     "workbench.colorTheme": "Solarized Light",
+    "editor.fontFamily": "'MesloLGM Nerd Font Mono', Menlo, Monaco, 'Courier New', monospace",
+    "terminal.integrated.fontFamily": "'MesloLGM Nerd Font Mono', Menlo, Monaco, monospace",
     "go.toolsManagement.autoUpdate": true,
     "docker.extension.enableComposeLanguageServer": false,
     "git.autofetch": true,
-    "terminal.integrated.defaultProfile.osx": "bash (2)",
+    "terminal.integrated.defaultProfile.osx": "zsh",
     "[dockercompose]": {
         "editor.insertSpaces": true,
         "editor.tabSize": 2,
@@ -18,5 +20,38 @@
     "[github-actions-workflow]": {
         "editor.defaultFormatter": "redhat.vscode-yaml"
     },
-    "salesforce-internal-dx.claudeCodeMarketplaceConfigured": true
+    "salesforce-internal-dx.claudeCodeMarketplaceConfigured": true,
+    "claudeCode.disableLoginPrompt": true,
+    "terminal.integrated.profiles.osx": {
+        "bash": {
+            "path": "bash",
+            "args": [
+                "-l"
+            ],
+            "icon": "terminal-bash"
+        },
+        "zsh": {
+            "path": "zsh",
+            "args": [
+                "-l"
+            ]
+        },
+        "fish": {
+            "path": "fish",
+            "args": [
+                "-l"
+            ]
+        },
+        "tmux": {
+            "path": "tmux",
+            "icon": "terminal-tmux"
+        },
+        "pwsh": {
+            "path": "pwsh",
+            "icon": "terminal-powershell"
+        },
+        "zsh (homebrew)": {
+            "path": "/opt/homebrew/bin/zsh"
+        }
+    }
 }
