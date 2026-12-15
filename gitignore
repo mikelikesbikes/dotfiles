@@ -1,3 +1,5 @@
 .tool-versions
 
 **/.claude/settings.local.json
+**/.claude/diagnose.local.md
+**/.claude/diagnose/
