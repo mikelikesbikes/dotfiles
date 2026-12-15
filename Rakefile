@@ -7,7 +7,7 @@ include FileUtils
 
 HOMEDIR = File.expand_path('~')
 DOTFILES_REPO_DIR = File.join(HOMEDIR, '.dotfiles')
-CONFIG_FILES = %w(ackrc autotest bash_profile bashrc colordiffrc gemrc gitconfig gitignore gitk htoprc irbrc rdebugrc rspec vim vimrc gvimrc asdfrc default-gems psqlrc tool-versions zshenv zprofile zshrc)
+CONFIG_FILES = %w(ackrc autotest colordiffrc gemrc gitconfig gitignore gitk htoprc irbrc rdebugrc rspec vim vimrc gvimrc asdfrc default-gems psqlrc tool-versions zshenv zprofile zshrc)
 
 # Rake often runs with a minimal PATH (no login shell), so `brew` is missing (exit 127)
 # until shellenv is added to ~/.zprofile. Prefer well-known install locations.
