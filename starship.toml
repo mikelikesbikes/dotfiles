@@ -21,7 +21,7 @@ blue = "#268BD2"
 cyan = "#2AA198"
 green = "#859900"
 
-format="""$all$heroku_cloud$time"""
+format="""$all$time"""
 
 # Custom modules - Heroku cloud/sudo indicators
 [custom.heroku_cloud]
