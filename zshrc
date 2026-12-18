@@ -60,6 +60,7 @@ alias ls="ls -G"
 alias lop='sudo lsof -i -P | grep -i "listen"'
 alias cputop="top -o cpu -O +rsize -s 5"
 alias ppath="printenv PATH | tr ':' '\n'"
+alias trash="trash -v"
 
 alias be="bundle exec"
 alias use-bundler="bundle exec zsh -l"
