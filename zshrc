@@ -129,17 +129,3 @@ fi
 # Local overrides (not in the dotfiles repo)
 # -----------------------------------------------------------------------------
 [[ -r "$HOME/.zshrc.local" ]] && source "$HOME/.zshrc.local"
-
-# Added by dx-cli for Claude Code CA certificates
-export NODE_EXTRA_CA_CERTS="/Users/mbusch/.claude/certs/salesforce-ca-bundle.pem"
-
-
-
-# Created by `pipx` on 2026-05-14 20:19:10
-export PATH="$PATH:/Users/mbusch/.local/bin"
-
-# >>> aisuite >>>
-export NODE_USE_SYSTEM_CA="1"
-export UV_NATIVE_TLS="true"
-export PATH="$PATH:/Users/mbusch/.aisuite/bin:/Users/mbusch/.aisuite/bin/aliases"
-# <<< aisuite <<<

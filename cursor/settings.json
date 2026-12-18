@@ -20,7 +20,6 @@
     "[github-actions-workflow]": {
         "editor.defaultFormatter": "redhat.vscode-yaml"
     },
-    "salesforce-internal-dx.claudeCodeMarketplaceConfigured": true,
     "claudeCode.disableLoginPrompt": true,
     "terminal.integrated.profiles.osx": {
         "bash": {

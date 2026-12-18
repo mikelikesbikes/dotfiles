@@ -23,24 +23,6 @@ green = "#859900"
 
 format="""$all$time"""
 
-# Custom modules - Heroku cloud/sudo indicators
-[custom.heroku_cloud]
-description = "Heroku cloud context (from $HEROKU_CLOUD)"
-when = '[ -n "$HEROKU_CLOUD" ]'
-command = 'printf "%s" "$HEROKU_CLOUD"'
-symbol = " "
-style = "violet bold"
-format = " [$symbol$output]($style)"
-shell = ["sh", "--norc", "--noprofile"]
-
-[custom.sudo]
-description = "Heroku sudo indicator (from $HEROKU_SUDO)"
-when = '[ -n "$HEROKU_SUDO" ]'
-command = 'printf "[sudo]"'
-style = "magenta bold"
-format = " [$output]($style)"
-shell = ["sh", "--norc", "--noprofile"]
-
 [time]
 disabled = false
 format = "[ $time]($style)"

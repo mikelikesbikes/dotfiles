@@ -69,5 +69,3 @@
 	defaultBranch = main
 [credential "https://git.heroku.com"]
 	helper = !heroku git:credentials
-[credential "https://git.staging.herokudev.com"]
-	helper = !heroku git:credentials

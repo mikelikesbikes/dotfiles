@@ -16,6 +16,3 @@ fi
 
 # Host-specific login overrides. Not checked into the repo.
 [[ -r "$HOME/.zprofile.local" ]] && source "$HOME/.zprofile.local"
-
-# Created by `pipx` on 2026-05-14 20:19:10
-export PATH="$PATH:/Users/mbusch/.local/bin"
